@@ -11,12 +11,17 @@ document.addEventListener('DOMContentLoaded', () => {
   initProductFilter();
   initProductCarousel();
   initIndustriesFilter();
+  initIndustriesScroll();
   initCargoCalculator();
   initTraditionalEnquiryForm();
+  initEnquiryProgress();
   initLanguageSwitcher();
   initFaqFilters();
   initMobileNav();
   initMobileFloatingBar();
+  initScrollReveals();
+  initHeroParallax();
+  initStatsCountUp();
   initModalBackdrops();
 });
 
@@ -946,9 +951,12 @@ function initProductFilter() {
       btn.classList.add('active');
 
       const filter = btn.dataset.filter;
+      if (scrollContainer) {
+        scrollContainer.classList.toggle('is-filtered', filter !== 'all');
+      }
       cards.forEach(card => {
         if (filter === 'all' || card.dataset.category === filter) {
-          card.style.display = 'flex';
+          card.style.display = '';
         } else {
           card.style.display = 'none';
         }
@@ -1315,11 +1323,8 @@ window.openProductModal = function(id) {
   specsBody.innerHTML = '';
   data.specs.forEach(s => {
     const item = document.createElement('div');
-    item.style.background = '#070E20';
-    item.style.padding = '12px 16px';
-    item.style.borderRadius = '6px';
-    item.style.border = '1px solid rgba(255,255,255,0.08)';
-    item.innerHTML = `<span style="color:var(--text-gray-muted); display:block; font-size:0.75rem; text-transform:uppercase; font-weight:600;">${s.label}</span><strong style="color:#fff; font-size:0.875rem;">${s.val}</strong>`;
+    item.className = 'modal-spec-item';
+    item.innerHTML = `<span>${s.label}</span><strong>${s.val}</strong>`;
     specsBody.appendChild(item);
   });
 
@@ -1457,7 +1462,7 @@ function initCargoCalculator() {
     const min = parseInt(volumeSlider.min, 10) || 20000;
     const max = parseInt(volumeSlider.max, 10) || 480000;
     const pct = ((volume - min) / (max - min)) * 100;
-    volumeSlider.style.background = `linear-gradient(to right, #1D4ED8 0%, #3B82F6 ${pct}%, rgba(255, 255, 255, 0.12) ${pct}%, rgba(255, 255, 255, 0.12) 100%)`;
+    volumeSlider.style.background = `linear-gradient(to right, #123E67 0%, #2878C8 ${pct}%, rgba(7, 27, 50, 0.14) ${pct}%, rgba(7, 27, 50, 0.14) 100%)`;
 
     // Sync preset buttons active state
     presetBtns.forEach(btn => {
@@ -2886,6 +2891,159 @@ function closeEnquiryModal() {
     modal.classList.remove('open');
     modal.style.display = 'none';
   }
+}
+
+/* ==========================================================================
+   13. PREMIUM CORPORATE INTERACTIONS (REVEALS, PARALLAX, COUNT-UP, TRACK)
+   ========================================================================== */
+function initIndustriesScroll() {
+  const track = document.getElementById('industriesShowcaseGrid');
+  const prevBtn = document.getElementById('indScrollPrev');
+  const nextBtn = document.getElementById('indScrollNext');
+  const fill = document.getElementById('indProgressFill');
+  if (!track) return;
+
+  function updateProgress() {
+    if (!fill) return;
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const ratio = track.scrollWidth <= track.clientWidth ? 1 : track.clientWidth / track.scrollWidth;
+    const pct = Math.max(0.18, Math.min(1, ratio));
+    const progress = Math.max(0, Math.min(1, Math.abs(track.scrollLeft) / maxScroll));
+    fill.style.width = `${pct * 100}%`;
+    fill.style.transform = `translateX(${progress * ((1 - pct) / pct) * 100}%)`;
+  }
+
+  const step = 316;
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => track.scrollBy({ left: -step, behavior: 'smooth' }));
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => track.scrollBy({ left: step, behavior: 'smooth' }));
+  }
+  track.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  document.querySelectorAll('.ind-filter-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      track.scrollTo({ left: 0, behavior: 'smooth' });
+      setTimeout(updateProgress, 120);
+    });
+  });
+  updateProgress();
+}
+
+function initScrollReveals() {
+  const targets = document.querySelectorAll(
+    '.stats-strip .stat-box, .product-ref-card, .reach-left-content, .world-map-graphic-box, ' +
+    '.about-text-column, .about-split-banner-card, .brochure-resource-bar, .why-col-item, ' +
+    '.cert-badge-ref, .sust-text-col, .sust-leaf-photo-box, .service-icon-col, ' +
+    '.process-step-node, .enquiry-container-card, .faq-sidebar-sticky, .faq-card'
+  );
+  if (!targets.length) return;
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  targets.forEach((el, idx) => {
+    el.setAttribute('data-reveal', '');
+    if (el.matches('.stat-box, .why-col-item, .service-icon-col, .process-step-node, .cert-badge-ref')) {
+      el.style.transitionDelay = `${(idx % 6) * 55}ms`;
+    }
+  });
+
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(el => el.classList.add('is-visible'));
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  targets.forEach(el => obs.observe(el));
+}
+
+function initHeroParallax() {
+  const hero = document.getElementById('hero');
+  const heroImg = document.querySelector('.hero-bg-img');
+  if (!hero || !heroImg) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.pageYOffset || document.documentElement.scrollTop;
+      if (y < hero.offsetHeight + 120) {
+        heroImg.style.setProperty('--hero-parallax', `${(y * 0.14).toFixed(1)}px`);
+      }
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+function initStatsCountUp() {
+  const statEls = document.querySelectorAll('.stats-strip .stat-val-bold');
+  if (!statEls.length || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const obs = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const raw = el.textContent.trim();
+      const match = raw.match(/^(\d+)(\+?)$/);
+      if (match) {
+        const end = parseInt(match[1], 10);
+        const suffix = match[2];
+        const duration = 900;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${Math.round(end * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = raw;
+        }
+        requestAnimationFrame(tick);
+      }
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  statEls.forEach(el => obs.observe(el));
+}
+
+function initEnquiryProgress() {
+  const fieldsets = document.querySelectorAll('#traditionalEnquiryForm .enquiry-fieldset');
+  const chips = document.querySelectorAll('.enquiry-progress-bar .enq-step-chip');
+  if (!fieldsets.length || !chips.length) return;
+
+  fieldsets.forEach((fs, idx) => {
+    fs.addEventListener('focusin', () => {
+      chips.forEach((c, ci) => {
+        c.classList.toggle('active', ci === idx);
+        c.classList.toggle('completed', ci < idx);
+      });
+    });
+    if (chips[idx]) {
+      chips[idx].style.cursor = 'pointer';
+      chips[idx].addEventListener('click', () => {
+        fs.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        chips.forEach((c, ci) => {
+          c.classList.toggle('active', ci === idx);
+          c.classList.toggle('completed', ci < idx);
+        });
+      });
+    }
+  });
 }
 
 // Expose globals for inline HTML handlers

@@ -7,7 +7,10 @@
   <meta name="description" content="BPS Global Trading manufactures high-integrity flexitank bags, steel bulkheads, and specialized accessories, backed by certified turnkey on-site container installation services across 60+ countries worldwide.">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -32,9 +35,31 @@
         <ul class="header-nav">
           <li><a href="#hero" class="nav-item-link active" data-nav="home">Home</a></li>
           <li><a href="#about" class="nav-item-link" data-nav="about">About</a></li>
-          <li><a href="#products" class="nav-item-link" data-nav="products">Products</a></li>
-          <li><a href="#services" class="nav-item-link" data-nav="services">Services</a></li>
-          <li><a href="#global-reach" class="nav-item-link" data-nav="global">Global Reach</a></li>
+          <li class="has-dropdown">
+            <a href="#products" class="nav-item-link" data-nav="products">
+              <span>Products</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="#products" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Industrial Flexitanks</span><span class="dropdown-link-sub">16,000–26,000 L Bulk Liquids</span></a>
+              <a href="#products" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Dairy &amp; Edible Oil Flexitanks</span><span class="dropdown-link-sub">FDA · EU Food-Grade</span></a>
+              <a href="#products" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Wine &amp; Bitumen Flexitanks</span><span class="dropdown-link-sub">EVOH Barrier &amp; High-Temp 130°C</span></a>
+              <a href="#products" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Reefer, IBC Liners &amp; Accessories</span><span class="dropdown-link-sub">Dunnage Bags &amp; Heater Pads</span></a>
+            </div>
+          </li>
+          <li class="has-dropdown">
+            <a href="#services" class="nav-item-link" data-nav="services">
+              <span>Services</span>
+              <svg class="nav-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </a>
+            <div class="nav-dropdown-menu" role="menu">
+              <a href="#services" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Services &amp; Installation</span><span class="dropdown-link-sub">On-Site Fitting &amp; Supervision</span></a>
+              <a href="#process" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">6-Step Process</span><span class="dropdown-link-sub">Order to Transit Support</span></a>
+              <a href="#industries" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Industries &amp; Commodities</span><span class="dropdown-link-sub">11 Bulk Liquid Categories</span></a>
+              <a href="#certifications" class="dropdown-link" role="menuitem"><span class="dropdown-link-title">Certifications &amp; Sustainability</span><span class="dropdown-link-sub">ISO · FDA · COA · ESG</span></a>
+            </div>
+          </li>
+          <li><a href="#network" class="nav-item-link" data-nav="global">Global Reach</a></li>
           <li><a href="#faq" class="nav-item-link" data-nav="faq">FAQ</a></li>
           <li><a href="#contact" class="nav-item-link" data-nav="contact">Contact</a></li>
         </ul>
@@ -54,6 +79,15 @@
           <span class="lang-divider">/</span>
           <button type="button" class="lang-pill-btn" data-lang="ar" id="btnLangAr" title="العربية" aria-label="العربية">العربية</button>
         </div>
+
+        <!-- Quick Phone & WhatsApp -->
+        <a href="tel:+971506718052" class="header-icon-btn" title="Call +971 50 671 8052" aria-label="Call +971 50 671 8052">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
+        <a href="https://wa.me/971506718052" target="_blank" rel="noopener" class="header-icon-btn" title="WhatsApp +971 50 671 8052" aria-label="WhatsApp +971 50 671 8052">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+        </a>
+        <a href="#calculator" class="btn-header-quote">Get Quote</a>
 
         <!-- Mobile Navigation Toggle -->
         <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle Navigation Menu">
@@ -783,11 +817,21 @@
               Each cargo requires evaluating chemical compatibility, density, temperature, and protective barriers before shipment. Click any commodity to pre-fill an RFQ enquiry.
             </p>
           </div>
-          <div class="industries-filter-pills" role="tablist" aria-label="Filter Commodities">
-            <button type="button" class="ind-filter-btn active" data-ind-filter="all" id="indFilterAll">All Cargoes (11)</button>
-            <button type="button" class="ind-filter-btn" data-ind-filter="industrial" id="indFilterInd">Industrial &amp; Chemical</button>
-            <button type="button" class="ind-filter-btn" data-ind-filter="food" id="indFilterFood">Food &amp; Beverage</button>
-            <button type="button" class="ind-filter-btn" data-ind-filter="energy" id="indFilterEnergy">Energy &amp; Agri</button>
+          <div class="industries-controls-right">
+            <div class="industries-filter-pills" role="tablist" aria-label="Filter Commodities">
+              <button type="button" class="ind-filter-btn active" data-ind-filter="all" id="indFilterAll">All Cargoes (11)</button>
+              <button type="button" class="ind-filter-btn" data-ind-filter="industrial" id="indFilterInd">Industrial &amp; Chemical</button>
+              <button type="button" class="ind-filter-btn" data-ind-filter="food" id="indFilterFood">Food &amp; Beverage</button>
+              <button type="button" class="ind-filter-btn" data-ind-filter="energy" id="indFilterEnergy">Energy &amp; Agri</button>
+            </div>
+            <div class="industries-arrows">
+              <button type="button" class="ind-scroll-btn" id="indScrollPrev" aria-label="Scroll commodities left">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="15 18 9 12 15 6"></polyline></svg>
+              </button>
+              <button type="button" class="ind-scroll-btn" id="indScrollNext" aria-label="Scroll commodities right">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -948,22 +992,27 @@
             </div>
           </div>
         </div>
+        <div class="industries-progress-track" aria-hidden="true">
+          <div class="industries-progress-fill" id="indProgressFill"></div>
+        </div>
       </div>
     </section>
 
     <!-- ==========================================================================
-         SPLIT ROW: CERTIFICATIONS (LEFT) & SUSTAINABILITY (RIGHT)
+         CERTIFICATIONS & APPROVALS (DEDICATED AUTHORITATIVE BAND)
          ========================================================================== -->
-    <section class="section-certs-sust-split" id="certifications">
+    <section class="section-certs-standalone" id="certifications">
       <div class="container">
-        <div class="certs-sust-grid">
-          <!-- Certifications Column -->
-          <div class="certs-split-col">
+        <div class="section-header-split">
+          <div>
             <div class="split-col-heading" id="certsHeading">CERTIFICATIONS & APPROVALS</div>
-            <p class="split-col-desc" id="certsDesc">
-              Every BPS Flexitank is fully certified and audit-ready under internationally recognized maritime, food safety, and chemical transport standards.
-            </p>
-            <div class="cert-badges-grid">
+            <h2 class="section-main-title">Global Compliance &amp; Quality Credentials</h2>
+          </div>
+          <p class="section-main-desc" id="certsDesc">
+            Every BPS Flexitank is fully certified and audit-ready under internationally recognized maritime, food safety, and chemical transport standards.
+          </p>
+        </div>
+        <div class="cert-badges-grid">
               <!-- Row 1 -->
               <div class="cert-badge-ref" onclick="openCertModal('iso9001')" title="ISO 9001:2015 Quality Management Certified">
                 <div class="cert-circle-ring">
@@ -1155,16 +1204,21 @@
                 <span class="cert-badge-label">WCAworld<br>Member</span>
               </div>
             </div>
-          </div>
+      </div>
+    </section>
 
-          <!-- Sustainability Column -->
-          <div class="sust-split-col" id="sustainability">
+    <!-- ==========================================================================
+         SUSTAINABILITY & ENVIRONMENTAL CARE (DEDICATED EDITORIAL BAND)
+         ========================================================================== -->
+    <section class="section-sust-standalone" id="sustainability">
+      <div class="container">
+        <div class="sust-editorial-grid">
+          <div class="sust-text-col">
             <div class="split-col-heading" id="sustHeading">SUSTAINABILITY & ENVIRONMENTAL CARE</div>
-            <p class="split-col-desc" id="sustDesc">
+            <p class="section-main-desc" id="sustDesc">
               Moving industrial and consumer liquids responsibly — cutting carbon emissions, steel tare weight, and eliminating harmful chemical washouts.
             </p>
-            <div class="sust-split-card">
-              <ul class="sust-points-list">
+            <ul class="sust-points-list">
                 <li class="sust-point" id="sustPoint1">
                   <div class="sust-check-icon">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -1198,13 +1252,11 @@
                   </div>
                 </li>
               </ul>
-
-              <div class="sust-leaf-photo-box">
-                <img src="assets/img/sustainability-leaf.jpg?v=3" alt="Environmental Sustainability Leaf on Water Ripple" class="sust-leaf-photo" decoding="async">
-                <div class="sust-leaf-overlay-tag" id="sustLeafTag">
-                  <span class="sust-leaf-tag-dot"></span> <span id="sustLeafTagText">100% RECYCLABLE MATERIALS</span>
-                </div>
-              </div>
+          </div>
+          <div class="sust-leaf-photo-box">
+            <img src="assets/img/sustainability-leaf.jpg?v=3" alt="Environmental Sustainability Leaf on Water Ripple" class="sust-leaf-photo" decoding="async">
+            <div class="sust-leaf-overlay-tag" id="sustLeafTag">
+              <span class="sust-leaf-tag-dot"></span> <span id="sustLeafTagText">100% RECYCLABLE MATERIALS</span>
             </div>
           </div>
         </div>
@@ -1212,18 +1264,20 @@
     </section>
 
     <!-- ==========================================================================
-         SPLIT ROW: OUR SERVICES (LEFT) & OUR PROCESS (RIGHT)
+         OUR SERVICES (DEDICATED 3x2 CORPORATE GRID)
          ========================================================================== -->
-    <section class="section-services-process-split" id="services">
+    <section class="section-services-standalone" id="services">
       <div class="container">
-        <div class="services-process-grid">
-          <!-- Left: Our Services -->
-          <div class="services-col">
+        <div class="section-header-split">
+          <div>
             <div class="split-col-heading" id="servicesHeading">OUR SERVICES</div>
-            <p class="split-col-desc" id="servicesDesc">
-              From direct factory manufacturing of bags and accessories to certified on-site container fitting and loading supervision, we provide complete turnkey bulk liquid packaging support.
-            </p>
-            <div class="services-icons-row">
+            <h2 class="section-main-title">End-to-End Bulk Liquid Packaging Support</h2>
+          </div>
+          <p class="section-main-desc" id="servicesDesc">
+            From direct factory manufacturing of bags and accessories to certified on-site container fitting and loading supervision, we provide complete turnkey bulk liquid packaging support.
+          </p>
+        </div>
+        <div class="services-icons-row">
               <div class="service-icon-col" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
                 <div class="svc-icon-box">
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
@@ -1265,18 +1319,24 @@
                 </div>
                 <span class="svc-title-text" id="svcTitle6">Factory-Direct<br>Worldwide Supply</span>
               </div>
-            </div>
-          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Right: Our Process -->
-          <div class="process-col">
-            <div class="split-col-heading" id="processHeading">OUR PROCESS</div>
-            <div class="process-compliance-pill">
-              <p class="split-col-desc" id="processDesc">
-                Designed and tested to meet applicable flexitank quality and transportation safety requirements, with inspection and installation support within UAE.
-              </p>
-            </div>
-            <div class="process-stepper-row">
+    <!-- ==========================================================================
+         OUR PROCESS (DEDICATED NAVY 6-STEP HORIZONTAL TIMELINE)
+         ========================================================================== -->
+    <section class="section-process-standalone" id="process">
+      <div class="container">
+        <div class="process-header-wrap">
+          <div class="split-col-heading" id="processHeading">OUR PROCESS</div>
+          <div class="process-compliance-pill">
+            <p class="split-col-desc" id="processDesc">
+              Designed and tested to meet applicable flexitank quality and transportation safety requirements, with inspection and installation support within UAE.
+            </p>
+          </div>
+        </div>
+        <div class="process-stepper-row">
               <div class="process-step-node">
                 <span class="step-num-pill">01</span>
                 <div class="step-circle">
@@ -1329,8 +1389,6 @@
                 </div>
                 <span class="step-label" id="stepLabel6">SUPPORT</span>
               </div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -1363,6 +1421,14 @@
         <!-- 1. TRADITIONAL ENQUIRY FORM CONTAINER -->
         <div class="enquiry-container-card" id="traditionalEnquiryWrap">
           <form id="traditionalEnquiryForm" onsubmit="return handleEnquirySubmit(event);">
+            <div class="enquiry-progress-bar" aria-label="Enquiry Steps">
+              <span class="enq-step-chip active" data-step="0"><span>01</span> Contact</span>
+              <span class="enq-step-chip" data-step="1"><span>02</span> Route</span>
+              <span class="enq-step-chip" data-step="2"><span>03</span> Cargo</span>
+              <span class="enq-step-chip" data-step="3"><span>04</span> Engineering</span>
+              <span class="enq-step-chip" data-step="4"><span>05</span> Accessories</span>
+              <span class="enq-step-chip" data-step="5"><span>06</span> Notes</span>
+            </div>
             <div class="enquiry-form-grid">
               <!-- Left Form Column -->
               <div class="enquiry-form-main">
@@ -2294,6 +2360,22 @@
           </div>
         </div>
 
+        <div class="footer-links-row">
+          <div class="footer-quick-nav">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#products">Products</a>
+            <a href="#network">Global Reach</a>
+            <a href="#industries">Industries</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#sustainability">Sustainability</a>
+            <a href="#services">Services</a>
+            <a href="#faq">FAQ</a>
+            <a href="assets/docs/BPS-Global-Trading-Brochure.pdf?v=2" target="_blank" rel="noopener">Brochure (PDF)</a>
+          </div>
+          <span>Al Quoz Industrial First, Dubai, UAE</span>
+        </div>
+
         <div class="footer-copyright-bar">
           <div class="copyright-text" id="footerCopyright">
             © 2026 <strong>BPS Global Trading</strong>. All rights reserved.
@@ -2381,6 +2463,6 @@
     </div>
   </div>
 
-  <script src="js/app.js?v=3"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
