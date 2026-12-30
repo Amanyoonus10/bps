@@ -811,17 +811,18 @@ function initFullLogisticsMap() {
     ctx.clearRect(0, 0, width, height);
     animOffset += 0.007;
 
+    const compact = width < 520;
     const dx = width * dubai.x;
     const dy = height * dubai.y;
 
-    // Curved golden rays radiating from DUBAI
+    // Curved rays radiating from DUBAI
     regions.forEach((r, idx) => {
       const rx = width * r.x;
       const ry = height * r.y;
       const isHovered = (hoveredRegion === r);
 
       const midX = (dx + rx) / 2;
-      const midY = (dy + ry) / 2 - (isHovered ? 44 : 38);
+      const midY = (dy + ry) / 2 - (compact ? 22 : (isHovered ? 44 : 38));
 
       ctx.beginPath();
       ctx.moveTo(dx, dy);
@@ -829,12 +830,12 @@ function initFullLogisticsMap() {
 
       if (isHovered) {
         ctx.strokeStyle = '#38BDF8';
-        ctx.lineWidth = 3.2;
+        ctx.lineWidth = compact ? 2.4 : 3.2;
         ctx.shadowColor = '#0088FF';
-        ctx.shadowBlur = 12;
+        ctx.shadowBlur = 10;
       } else {
         ctx.strokeStyle = 'rgba(59, 130, 246, 0.45)';
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = compact ? 1.2 : 1.6;
         ctx.shadowBlur = 0;
       }
       ctx.stroke();
@@ -846,91 +847,122 @@ function initFullLogisticsMap() {
       const py = (1 - t) * (1 - t) * dy + 2 * (1 - t) * t * midY + t * t * ry;
 
       ctx.beginPath();
-      ctx.arc(px, py, isHovered ? 4.2 : 3.2, 0, Math.PI * 2);
+      ctx.arc(px, py, isHovered ? (compact ? 3.2 : 4.2) : (compact ? 2.2 : 3.2), 0, Math.PI * 2);
       ctx.fillStyle = isHovered ? '#FFFFFF' : '#93C5FD';
       ctx.shadowColor = '#38BDF8';
-      ctx.shadowBlur = 10;
+      ctx.shadowBlur = 8;
       ctx.fill();
       ctx.shadowBlur = 0;
 
       // Region node
       ctx.beginPath();
-      ctx.arc(rx, ry, isHovered ? 6 : 4.5, 0, Math.PI * 2);
+      ctx.arc(rx, ry, isHovered ? (compact ? 4.8 : 6) : (compact ? 3.2 : 4.5), 0, Math.PI * 2);
       ctx.fillStyle = isHovered ? '#38BDF8' : '#60A5FA';
       ctx.shadowColor = isHovered ? '#38BDF8' : '#2563EB';
-      ctx.shadowBlur = isHovered ? 14 : 8;
+      ctx.shadowBlur = isHovered ? 12 : 6;
       ctx.fill();
       ctx.shadowBlur = 0;
 
       if (isHovered) {
         ctx.beginPath();
-        ctx.arc(rx, ry, 11, 0, Math.PI * 2);
+        ctx.arc(rx, ry, compact ? 8 : 11, 0, Math.PI * 2);
         ctx.strokeStyle = 'rgba(59, 130, 246, 0.6)';
-        ctx.lineWidth = 1.5;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
-      // Region label pill
-      ctx.font = '700 11px "Space Grotesk", sans-serif';
-      const textWidth = ctx.measureText(r.name).width;
-      ctx.fillStyle = isHovered ? 'rgba(10, 24, 52, 0.95)' : 'rgba(4, 10, 24, 0.82)';
+      // Region label pill (compact clamped labels on mobile so nothing overlaps or clips)
+      const shortLabels = {
+        'RUSSIA & CIS': 'CIS',
+        'MIDDLE EAST': 'MENA',
+        'ASIA PACIFIC': 'APAC',
+        'NORTH AMERICA': 'N. AMERICA',
+        'SOUTH AMERICA': 'S. AMERICA'
+      };
+      const label = (compact && !isHovered && shortLabels[r.name]) ? shortLabels[r.name] : r.name;
+      ctx.font = compact ? '700 8px "Inter", sans-serif' : '700 11px "Space Grotesk", sans-serif';
+      const padX = compact ? 5 : 7;
+      const pillH = compact ? 13 : 18;
+      const textWidth = ctx.measureText(label).width;
+      const pillW = textWidth + padX * 2;
+      let pillX = rx - pillW / 2;
+      let pillY = ry - pillH - (compact ? 5 : 6);
+      if (compact) {
+        if (r.name === 'MIDDLE EAST') { pillX -= 12; pillY = ry - pillH - 4; }
+        if (r.name === 'AFRICA') { pillY = ry + 6; pillX -= 4; }
+        if (r.name === 'ASIA PACIFIC') { pillY = ry + 7; pillX += 10; }
+        if (r.name === 'CHINA') { pillX += 6; }
+        pillX = Math.max(5, Math.min(width - pillW - 5, pillX));
+        pillY = Math.max(28, Math.min(height - pillH - 5, pillY));
+      }
+      ctx.fillStyle = isHovered ? 'rgba(10, 24, 52, 0.95)' : 'rgba(4, 10, 24, 0.84)';
       ctx.beginPath();
-      ctx.roundRect(rx - textWidth / 2 - 7, ry - 24, textWidth + 14, 18, 5);
+      ctx.roundRect(pillX, pillY, pillW, pillH, compact ? 3 : 5);
       ctx.fill();
 
-      ctx.strokeStyle = isHovered ? 'rgba(59, 130, 246, 0.7)' : 'rgba(255, 255, 255, 0.15)';
+      ctx.strokeStyle = isHovered ? 'rgba(59, 130, 246, 0.7)' : 'rgba(255, 255, 255, 0.16)';
       ctx.lineWidth = 1;
       ctx.stroke();
 
       ctx.fillStyle = isHovered ? '#93C5FD' : '#F1F5F9';
       ctx.textAlign = 'center';
-      ctx.fillText(r.name, rx, ry - 11);
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, pillX + pillW / 2, pillY + pillH / 2 + 0.5);
+      ctx.textBaseline = 'alphabetic';
     });
 
     // Central DUBAI Node & Radiant Hub Beacon
     ctx.beginPath();
-    ctx.arc(dx, dy, hoveredDubai ? 9 : 7.5, 0, Math.PI * 2);
+    ctx.arc(dx, dy, hoveredDubai ? (compact ? 7 : 9) : (compact ? 5.5 : 7.5), 0, Math.PI * 2);
     ctx.fillStyle = '#2563EB';
     ctx.shadowColor = '#3B82F6';
-    ctx.shadowBlur = 18;
+    ctx.shadowBlur = 16;
     ctx.fill();
     ctx.shadowBlur = 0;
 
     // Glowing core
     ctx.beginPath();
-    ctx.arc(dx, dy, 3.5, 0, Math.PI * 2);
+    ctx.arc(dx, dy, compact ? 2.5 : 3.5, 0, Math.PI * 2);
     ctx.fillStyle = '#E0F2FE';
     ctx.fill();
 
     // Radiating concentric pulse rings
-    const ringR = 14 + Math.sin(Date.now() * 0.005) * 5;
+    const ringR = (compact ? 9 : 14) + Math.sin(Date.now() * 0.005) * (compact ? 3 : 5);
     ctx.beginPath();
     ctx.arc(dx, dy, ringR, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(37, 99, 235, 0.8)';
-    ctx.lineWidth = 1.8;
+    ctx.lineWidth = compact ? 1.3 : 1.8;
     ctx.stroke();
 
-    const ringR2 = 23 + Math.sin(Date.now() * 0.003) * 7;
+    const ringR2 = (compact ? 15 : 23) + Math.sin(Date.now() * 0.003) * (compact ? 4 : 7);
     ctx.beginPath();
     ctx.arc(dx, dy, ringR2, 0, Math.PI * 2);
     ctx.strokeStyle = 'rgba(59, 130, 246, 0.35)';
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.1;
     ctx.stroke();
 
     // Dubai text pill
-    ctx.font = '800 12px "Space Grotesk", sans-serif';
-    const dubaiWidth = ctx.measureText('DUBAI (HUB)').width;
-    ctx.fillStyle = 'rgba(4, 10, 26, 0.92)';
+    const dubaiText = compact ? 'DUBAI' : 'DUBAI (HUB)';
+    ctx.font = compact ? '800 8.5px "Inter", sans-serif' : '800 12px "Space Grotesk", sans-serif';
+    const dubaiWidth = ctx.measureText(dubaiText).width;
+    const dPadX = compact ? 6 : 8;
+    const dPillH = compact ? 15 : 21;
+    const dPillW = dubaiWidth + dPadX * 2;
+    const dPillX = Math.max(5, Math.min(width - dPillW - 5, dx - dPillW / 2));
+    const dPillY = dy + (compact ? 9 : 13);
+    ctx.fillStyle = 'rgba(4, 10, 26, 0.94)';
     ctx.beginPath();
-    ctx.roundRect(dx - dubaiWidth / 2 - 8, dy + 13, dubaiWidth + 16, 21, 5);
+    ctx.roundRect(dPillX, dPillY, dPillW, dPillH, compact ? 4 : 5);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(59, 130, 246, 0.8)';
+    ctx.strokeStyle = 'rgba(59, 130, 246, 0.85)';
     ctx.lineWidth = 1.2;
     ctx.stroke();
 
-    ctx.fillStyle = '#60A5FA';
+    ctx.fillStyle = '#7DD3FC';
     ctx.textAlign = 'center';
-    ctx.fillText('DUBAI (HUB)', dx, dy + 28);
+    ctx.textBaseline = 'middle';
+    ctx.fillText(dubaiText, dPillX + dPillW / 2, dPillY + dPillH / 2 + 0.5);
+    ctx.textBaseline = 'alphabetic';
 
     requestAnimationFrame(draw);
   }
