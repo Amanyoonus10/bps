@@ -1733,7 +1733,7 @@ h1, h2, h3, h4, h5, h6 {
   height: 480px;
   position: relative;
   background-color: #040816;
-  background-image: url('../assets/img/global-reach-map.png');
+  background-image: url('../assets/img/global-reach-map.png?v=3');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;
@@ -1916,7 +1916,7 @@ h1, h2, h3, h4, h5, h6 {
 .section-about-clean {
   position: relative;
   background-color: #040916;
-  background-image: url('../assets/img/dubai-skyline-full.jpg');
+  background-image: url('../assets/img/dubai-skyline-full.jpg?v=3');
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;
@@ -3328,7 +3328,7 @@ html[dir="rtl"] .commodity-cta-card:hover .commodity-cta-btn {
   background-color: #060D1E;
   background-image: 
     linear-gradient(180deg, rgba(6, 13, 28, 0.85) 0%, rgba(9, 20, 42, 0.74) 50%, rgba(5, 11, 24, 0.90) 100%),
-    url('../assets/img/ship-cargo-export.jpg');
+    url('../assets/img/ship-cargo-export.jpg?v=3');
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;
@@ -4454,7 +4454,7 @@ html[dir="rtl"] .commodity-cta-card:hover .commodity-cta-btn {
   background-color: #060D1E;
   background-image: 
     linear-gradient(180deg, rgba(6, 13, 28, 0.72) 0%, rgba(8, 18, 38, 0.54) 50%, rgba(5, 11, 24, 0.78) 100%),
-    url('../assets/img/port-cargo-terminal.jpg');
+    url('../assets/img/port-cargo-terminal.jpg?v=3');
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;
@@ -6277,7 +6277,7 @@ html[dir="rtl"] .enquiry-checkbox-item {
   background-color: #060D1E;
   background-image: 
     linear-gradient(180deg, rgba(6, 13, 28, 0.72) 0%, rgba(8, 18, 38, 0.54) 50%, rgba(5, 11, 24, 0.78) 100%),
-    url('../assets/img/port-cargo-terminal.jpg');
+    url('../assets/img/port-cargo-terminal.jpg?v=3');
   background-attachment: fixed;
   background-position: center center;
   background-size: cover;

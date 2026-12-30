@@ -185,7 +185,7 @@ function initHeroMiniMap() {
   // Load high-resolution authentic continent dot-matrix from hero-world-map.png
   // Calibrated to map projection: Prime Meridian at 578.88px, Equator at 326.92px, 3.1766 px/deg lon, 3.1703 px/deg lat
   const mapImg = new Image();
-  mapImg.src = 'assets/img/hero-world-map.png';
+  mapImg.src = 'assets/img/hero-world-map.png?v=3';
   mapImg.onload = () => {
     try {
       const off = document.createElement('canvas');
@@ -1094,7 +1094,7 @@ const PRODUCTS_DATA = {
     title: 'Industrial Flexitanks',
     tagline: 'Multi-layer bags that turn a standard 20ft container into a bulk liquid carrier.',
     capacity: 'Capacity: 16,000 – 26,000 Litres',
-    image: 'assets/img/product-industrial.jpg',
+    image: 'assets/img/product-industrial.jpg?v=3',
     specs: [
       { label: 'Layer Architecture', val: '3x Virgin PE layers (125-150µ) + High-Tensile Tubular Woven PP' },
       { label: 'Discharge Valve', val: '3-inch High-Flow Camlock Ball or Butterfly Valve (Safety Lock)' },
@@ -1108,7 +1108,7 @@ const PRODUCTS_DATA = {
     title: 'Dairy & Edible Oil Flexitanks',
     tagline: 'Food-quality EU & FDA compliant flexitanks purpose-built for milk, oils and molasses.',
     capacity: 'Capacity: 18,000 – 24,000 Litres',
-    image: 'assets/img/product-foodgrade.jpg',
+    image: 'assets/img/product-foodgrade.jpg?v=3',
     specs: [
       { label: 'Purity Standard', val: '100% Virgin Food-Contact Polymer, Sterile Cleanroom Extrusion' },
       { label: 'Discharge Valve', val: 'Sanitary Food-Grade 3" Butterfly Valve with Tamper Seal & Dust Cap' },
@@ -1122,7 +1122,7 @@ const PRODUCTS_DATA = {
     title: 'Wine Flexitanks',
     tagline: 'Thermally protected, flavour-safe transport engineered specifically for bulk wine voyages.',
     capacity: 'Capacity: Up to 24,000 Litres',
-    image: 'assets/img/product-foodgrade.jpg',
+    image: 'assets/img/product-foodgrade.jpg?v=3',
     specs: [
       { label: 'Barrier Film', val: '5-Layer EVOH Gas Barrier (<0.1 cm³/m²·24h oxygen transmission rate)' },
       { label: 'Thermal Shield', val: 'Multi-layer bubble foil thermal container blanket included' },
@@ -1136,7 +1136,7 @@ const PRODUCTS_DATA = {
     title: 'Bitumen Flexitanks',
     tagline: 'Engineered for the safe bulk transport of hot bitumen and asphalt cargo.',
     capacity: 'Capacity: 20,000 – 22,000 Litres (~20–22 MT)',
-    image: 'assets/img/product-bitumen.jpg',
+    image: 'assets/img/product-bitumen.jpg?v=3',
     specs: [
       { label: 'Filling Temp', val: 'High-temperature polymer compound rated up to 130°C–150°C' },
       { label: 'Heating System', val: 'Integrated multi-loop steam or hot water heater pad system' },
@@ -1150,7 +1150,7 @@ const PRODUCTS_DATA = {
     title: 'Reefer Flexitanks',
     tagline: 'Trailer-specific solutions for climate-dependent liquid cargo by road and sea.',
     capacity: 'Capacity: 16,000 – 24,000 Litres',
-    image: 'assets/img/product-reefer.jpg',
+    image: 'assets/img/product-reefer.jpg?v=3',
     specs: [
       { label: 'Airflow Profile', val: 'Low-profile contouring allowing unimpeded cooling circulation' },
       { label: 'Anti-Surge', val: 'Internal wave-damping baffles suppressing road transit sloshing' },
@@ -1164,7 +1164,7 @@ const PRODUCTS_DATA = {
     title: 'IBC & Container Liners',
     tagline: 'Liners and folding paper IBCs for grains, powders and granular bulk cargo.',
     capacity: 'Capacity: 1,000L Paper IBC & Full 20ft/40ft Liners',
-    image: 'assets/img/product-ibc-liners.jpg',
+    image: 'assets/img/product-ibc-liners.jpg?v=3',
     specs: [
       { label: 'Paper IBC', val: 'Collapsible 1,000L heavy-duty kraft with aseptic liner cassette' },
       { label: 'Dry Bulk Liners', val: 'Full-containment 20ft/40ft liners with pneumatic blow spouts' },
@@ -1177,7 +1177,7 @@ const PRODUCTS_DATA = {
     title: 'Dunnage Bags & Heater Pads',
     tagline: 'Cargo protection and heating accessories that safeguard transit integrity.',
     capacity: 'Transit Protection & Heating Suite',
-    image: 'assets/img/product-dunnage.jpg',
+    image: 'assets/img/product-dunnage.jpg?v=3',
     specs: [
       { label: 'Air Dunnage Bags', val: 'Level 1 to Level 4 AAR Approved Polywoven Kraft air cushions' },
       { label: 'Heater Pads', val: 'Up to 3.5 m² surface area, steam/hot water rapid viscosity reduction' },
@@ -1192,7 +1192,7 @@ const PRODUCTS_DATA_AR = {
     title: 'فليكسي تانك للأغراض الصناعية',
     tagline: 'مصمم خصيصاً للمواد الكيميائية السائلة غير الخطرة والزيوت الأساسية.',
     capacity: 'السعة: 14,000 – 24,000 لتر',
-    image: 'assets/img/product-industrial.jpg',
+    image: 'assets/img/product-industrial.jpg?v=3',
     specs: [
       { label: 'هندسة الطبقات', val: '3 طبقات بولي إيثيلين نقي (125-150 ميكرون) + غلاف بولي بروبيلين محاك عالي المتانة' },
       { label: 'صمام التفريغ', val: 'صمام كروي أو فراشة كاملوك 3 بوصة عالي التدفق (مع قفل أمان)' },
@@ -1206,7 +1206,7 @@ const PRODUCTS_DATA_AR = {
     title: 'فليكسي تانك الزيوت والألبان الغذائية',
     tagline: 'مطابق للمواصفات الغذائية للاتحاد الأوروبي وFDA مخصص للزيوت النباتية والألبان.',
     capacity: 'السعة: 18,000 – 24,000 لتر',
-    image: 'assets/img/product-foodgrade.jpg',
+    image: 'assets/img/product-foodgrade.jpg?v=3',
     specs: [
       { label: 'معيار النقاء', val: 'بوليمر نقي 100% ملامس للأغذية، تصنيع في غرف معقمة' },
       { label: 'صمام التفريغ', val: 'صمام فراشة صحي 3 بوصة مع ختم ضد العبث وغطاء حماية من الأتربة' },
@@ -1220,7 +1220,7 @@ const PRODUCTS_DATA_AR = {
     title: 'فليكسي تانك المشروبات والعصائر الفاخرة',
     tagline: 'حماية حرارية متقدمة وغشاء عازل للأكسجين للحفاظ التام على نكهات المشروبات.',
     capacity: 'السعة: حتى 24,000 لتر',
-    image: 'assets/img/product-foodgrade.jpg',
+    image: 'assets/img/product-foodgrade.jpg?v=3',
     specs: [
       { label: 'الغشاء العازل', val: 'طبقة عازلة EVOH خماسية الطبقات (نفاذية أكسجين <0.1 سم³/م²·24 ساعة)' },
       { label: 'الدرع الحراري', val: 'بطانية عزل حراري متعددة الطبقات من رقائق الألمنيوم والفقاعات مشمولة' },
@@ -1234,7 +1234,7 @@ const PRODUCTS_DATA_AR = {
     title: 'فليكسي تانك البيتومين والأسفلت الساخن',
     tagline: 'مصمم لتحمل ونقل الأسفلت والبيتومين السائل بدرجات حرارة عالية بأمان.',
     capacity: 'السعة: 20,000 – 22,000 لتر (~20–22 طن متري)',
-    image: 'assets/img/product-bitumen.jpg',
+    image: 'assets/img/product-bitumen.jpg?v=3',
     specs: [
       { label: 'حرارة التعبئة', val: 'مركب بوليمري فائق التحمل لدرجات حرارة حتى 130°C–150°C' },
       { label: 'نظام التسخين', val: 'وسادة تسخين متطورة مدمجة تعمل بالبخار أو الماء الساخن لتسهيل التفريغ' },
@@ -1248,7 +1248,7 @@ const PRODUCTS_DATA_AR = {
     title: 'فليكسي تانك الحاويات والشاحنات المبردة',
     tagline: 'حلول مخصصة للمقطورات والحاويات المبردة لنقل السوائل الحساسة للحرارة.',
     capacity: 'السعة: 16,000 – 24,000 لتر',
-    image: 'assets/img/product-reefer.jpg',
+    image: 'assets/img/product-reefer.jpg?v=3',
     specs: [
       { label: 'تدفق الهواء', val: 'تصميم منخفض الارتفاع يتيح دوران هواء التبريد بدون أي عوائق' },
       { label: 'مقاومة التموج', val: 'حواجز تخميد داخلية تحد من حركة السائل أثناء النقل البري' },
@@ -1262,7 +1262,7 @@ const PRODUCTS_DATA_AR = {
     title: 'بطانات حاويات IBC والحاويات الجافة',
     tagline: 'بطانات صحية لحاويات IBC وحاويات البضائع الجافة والسائبة.',
     capacity: 'السعة: 1,000 لتر لحاويات IBC وبطانات كاملة 20/40 قدماً',
-    image: 'assets/img/product-ibc-liners.jpg',
+    image: 'assets/img/product-ibc-liners.jpg?v=3',
     specs: [
       { label: 'حاويات IBC', val: 'كيس بطانة معقم سعة 1,000 لتر للحاويات الورقية والبلاستيكية القابلة للطي' },
       { label: 'بطانات البضائع الجافة', val: 'بطانات تغليف كاملة للحاويات مع فوهات نفخ هوائي' },
@@ -1275,7 +1275,7 @@ const PRODUCTS_DATA_AR = {
     title: 'وسائد التثبيت الهوائية ووسائد التسخين',
     tagline: 'عتاد حماية البضائع وأنظمة التسخين الحراري لتأمين الرحلات البحرية.',
     capacity: 'مجموعة شاملة لحماية البضائع وتسهيل التفريغ',
-    image: 'assets/img/product-dunnage.jpg',
+    image: 'assets/img/product-dunnage.jpg?v=3',
     specs: [
       { label: 'أكياس التثبيت الهوائية', val: 'وسائد هوائية ورقية وبولي بروبيلين معتمدة من المستوى 1 إلى 4 AAR' },
       { label: 'وسائد التسخين', val: 'مساحة سطحية حتى 3.5 م² لتقليل اللزوجة سريعاً بالبخار والماء الساخن' },
