@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFullLogisticsMap();
   initProductFilter();
   initProductCarousel();
-  initIndustriesCarousel();
+  initIndustriesFilter();
   initCargoCalculator();
   initTraditionalEnquiryForm();
   initLanguageSwitcher();
@@ -1044,70 +1044,47 @@ function initProductCarousel() {
 }
 
 /* ==========================================================================
-   4C. INDUSTRIES SERVED HORIZONTAL SCROLL
+   4C. COMMODITIES & LIQUIDS EXPERTISE — FILTER & CLICK-TO-ENQUIRE
    ========================================================================== */
-function initIndustriesCarousel() {
-  const scrollTrack = document.getElementById('industriesScrollTrack');
-  const prevBtn = document.getElementById('indScrollPrev');
-  const nextBtn = document.getElementById('indScrollNext');
+function initIndustriesFilter() {
+  const buttons = document.querySelectorAll('.ind-filter-btn');
+  const cards = document.querySelectorAll('#industriesShowcaseGrid .commodity-card[data-ind-cat]');
+  if (!buttons.length || !cards.length) return;
 
-  if (!scrollTrack) return;
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-ind-filter');
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
 
-  const scrollDistance = 350;
-
-  function updateButtons() {
-    if (!prevBtn || !nextBtn) return;
-    const maxScroll = scrollTrack.scrollWidth - scrollTrack.clientWidth;
-    prevBtn.style.opacity = scrollTrack.scrollLeft <= 5 ? '0.35' : '1';
-    prevBtn.style.pointerEvents = scrollTrack.scrollLeft <= 5 ? 'none' : 'auto';
-    nextBtn.style.opacity = scrollTrack.scrollLeft >= maxScroll - 5 ? '0.35' : '1';
-    nextBtn.style.pointerEvents = scrollTrack.scrollLeft >= maxScroll - 5 ? 'none' : 'auto';
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      scrollTrack.scrollBy({ left: -scrollDistance, behavior: 'smooth' });
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-ind-cat');
+        const show = filter === 'all' || cat === filter;
+        card.classList.toggle('hidden-by-filter', !show);
+      });
     });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      scrollTrack.scrollBy({ left: scrollDistance, behavior: 'smooth' });
-    });
-  }
-
-  scrollTrack.addEventListener('scroll', updateButtons, { passive: true });
-  window.addEventListener('resize', updateButtons);
-  setTimeout(updateButtons, 200);
-
-  // Mouse Drag Support
-  let isDown = false;
-  let startX;
-  let scrollStartLeft;
-
-  scrollTrack.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
-    isDown = true;
-    startX = e.pageX - scrollTrack.offsetLeft;
-    scrollStartLeft = scrollTrack.scrollLeft;
-    scrollTrack.style.cursor = 'grabbing';
-    scrollTrack.style.userSelect = 'none';
-  });
-
-  window.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    const x = e.pageX - scrollTrack.offsetLeft;
-    const walk = (x - startX);
-    scrollTrack.scrollLeft = scrollStartLeft - walk;
-  });
-
-  window.addEventListener('mouseup', () => {
-    if (!isDown) return;
-    isDown = false;
-    scrollTrack.style.cursor = '';
-    scrollTrack.style.userSelect = '';
   });
 }
+
+function selectCommodityCargo(cargoValue) {
+  const calcSection = document.getElementById('calculator');
+  const tradBtn = document.getElementById('btnModeTraditional');
+  if (tradBtn && !tradBtn.classList.contains('active')) {
+    tradBtn.click();
+  }
+  const selectEl = document.getElementById('enqCargo');
+  if (selectEl && cargoValue) {
+    const match = Array.from(selectEl.options).find(opt => opt.value === cargoValue);
+    if (match) {
+      selectEl.value = cargoValue;
+      selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  }
+  if (calcSection) {
+    calcSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+window.selectCommodityCargo = selectCommodityCargo;
 
 /* ==========================================================================
    5. PRODUCT DETAIL MODAL DIALOGS
@@ -1370,7 +1347,7 @@ const CERTS_DATA = {
   kosher: { name: 'Kosher Certificate', auth: 'Rabbinical Council Audit', scope: 'Approved for kosher liquid transportation under strict rabbinical cleanliness supervision.' },
   halal: { name: 'Halal Certificate', auth: 'Islamic Chamber of Commerce & Halal Services', scope: 'Strict compliance with Islamic dietary packaging guidelines.' },
   heavymetal: { name: 'Heavy-Metal-Free', auth: 'RoHS / European Standard Verified', scope: 'Zero lead, cadmium, mercury, or hexavalent chromium in polymer formulation.' },
-  phthalate: { name: 'Phthalate-Free Certificate', auth: 'REACH Compliance Certification', scope: 'Zero toxic plasticizers, guaranteeing non-leaching transport for sensitive cargoes.' },
+  phthalate: { name: 'Phthalate-Free Certificate', auth: 'REACH Compliance Certification', scope: 'Zero toxic plasticizers, engineered for non-leaching transport of sensitive cargoes.' },
   coa: { name: 'COA Rail Impact Test', auth: 'Container Owners Association / Lloyds Register', scope: 'Subjected to brutal dynamic rail impact testing exceeding international transport shocks.' },
   pas1008: { name: 'PAS 1008:2016 Compliant', auth: 'British Standards Institution (BSI)', scope: 'Governs design, material qualification, and performance tests for single-use flexitanks.' },
   wca: { name: 'World Cargo Alliance (WCA)', auth: 'WCAworld Global Membership', scope: 'Active member of world leading independent freight and logistics network.' }
@@ -1713,10 +1690,15 @@ const BPS_I18N = {
     heroDesc: 'We manufacture high-integrity flexitank bags and accessories, providing certified on-site container installation services across major global trade corridors.',
     btnHeroRfq: 'Request Quote & Installation',
     btnHeroExplore: 'Explore Manufactured Range',
-    heroBtnBrochureText: 'Download Brochure',
+    heroBtnBrochureText: 'Download Company Brochure (PDF · 3 Pages)',
+    heroBtnPreviewText: 'Preview Online ↗',
     prodBtnBrochureText: 'DOWNLOAD BROCHURE (PDF)',
-    aboutBtnBrochureText: 'DOWNLOAD BROCHURE (PDF)',
-    footerBtnBrochureText: 'Download Brochure',
+    aboutBtnBrochureText: 'Download Brochure (PDF)',
+    aboutBtnPreviewText: 'Preview PDF ↗',
+    brochureKicker: 'OFFICIAL COMPANY RESOURCE • PDF DOWNLOAD',
+    brochureTitle: 'BPS Global Trading LLC — Company & Product Brochure',
+    brochureDesc: 'Complete overview of our Kerala manufacturing backing, 7 flexitank & accessory systems, 11 liquid cargo categories, quality certifications, 6-step fitting workflow, and Dubai operations desk.',
+    footerBtnBrochureText: 'Download Company Brochure (PDF · 3 Pages)',
     mobileBrochureText: 'Download Company Brochure (PDF)',
     btnHeroWa: 'WhatsApp Desk',
     widgetEyebrow: 'GLOBAL LOGISTICS NETWORK',
@@ -1811,24 +1793,30 @@ const BPS_I18N = {
     // About Us
     aboutEyebrow: 'About BPS Global Trading',
     aboutHeadline: 'Direct Manufacturer of Bags & Accessories.<br>Certified On-Site Installation Services.',
-    aboutBody1: '<strong>BPS Global Trading</strong> supplies high-performance flexitank bags, structural steel bulkheads, and specialized cargo accessories, supported by certified on-site container inspection and installation services worldwide.',
+    aboutBody1: '<strong>BPS Global Trading LLC</strong> supplies high-performance flexitank bags, structural steel bulkheads, and specialized cargo accessories, supported by certified on-site container inspection and technical installation services.',
     aboutBody2: 'Backed by <strong>BPS Flexitank Private Limited</strong> manufacturing capabilities in India, <strong>BPS Global Trading LLC</strong> provides international service, regional distribution and technical installation support from Dubai.',
     aboutBody3: 'Every bag and accessory is manufactured in Cochin, Kerala, India under accredited ISO 9001, ISO 14001, and ISO 22000 standards—pioneering flexible bulk liquid packaging for over 25 years. Our technical teams provide hands-on container 9-point inspection, bulkhead fitting, and loading supervision across key ports and packaging terminals.',
-    aboutPhotoBadge: 'COCHIN, KERALA, INDIA • MANUFACTURING FACILITY',
+    dualHubTag1: 'INDIA MANUFACTURING',
+    dualHubLoc1: 'Cochin, Kerala, India • 25+ Yrs Heritage',
+    dualHubTag2: 'UAE REGIONAL HUB',
+    dualHubLoc2: 'Al Quoz, Dubai, UAE • Global Dispatch',
+    aboutPhotoBadge: 'COCHIN, KERALA, INDIA',
+    aboutPhotoKicker: 'MANUFACTURING FACILITY',
     aboutPhotoTitle: 'BPS Flexitank Private Limited — Bags & Accessories Production',
+    aboutPhotoSub: 'ISO-certified multi-layer polymer extrusion, precision welding, valve assembly & structural steel bulkhead lines.',
     aboutFeatTitle1: 'In-House Bag & Accessory Manufacturing',
     aboutFeatDesc1: 'Direct production of multi-layer flexitanks, steel bulkheads, heating pads & liners.',
-    aboutFeatTitle2: 'Turnkey Installation Services',
-    aboutFeatDesc2: 'Certified container inspection, bulkhead locking & on-site fitting at your depot.',
+    aboutFeatTitle2: 'UAE Inspection & Installation',
+    aboutFeatDesc2: '9-point container inspection, bulkhead locking & on-site fitting within UAE.',
     aboutFeatTitle3: 'Regional Logistics Hub',
     aboutFeatDesc3: 'Strategic warehouse coordination in Al Quoz, Dubai for fast dispatch.',
     aboutFeatTitle4: 'Global Connectivity',
-    aboutFeatDesc4: 'Serving 60+ countries worldwide with direct manufacturing backing & technical support.',
+    aboutFeatDesc4: 'Serving 60+ countries worldwide with manufacturing backing & technical support.',
     aboutBtnQuote: 'REQUEST QUOTE & SPECIFICATIONS',
     aboutDarkTitle1: 'Direct Bags & Accessories Manufacturer',
     aboutDarkDesc1: 'In-house manufacturing of flexitanks, bulkheads, heating pads & liners',
     aboutDarkTitle2: 'Turnkey On-Site Installation',
-    aboutDarkDesc2: 'Certified container fitting, 9-point inspection & crew supervision',
+    aboutDarkDesc2: 'Certified container fitting, 9-point inspection & crew supervision within UAE',
     aboutDarkTitle3: 'Regional Logistics & Dispatch',
     aboutDarkDesc3: 'Bin Dasmal Bldg, Al Quoz with coordinated dispatch across GCC & global ports',
     aboutDarkTitle4: 'Trusted by Shippers Worldwide',
@@ -1846,18 +1834,39 @@ const BPS_I18N = {
     whyDesc4: 'Operating from Dubai gives our partners rapid dispatch, trade financing stability, and multi-hub agility.',
 
     // Industries We Serve
-    industriesBarTitle: 'COMMODITIES & LIQUIDS EXPERTISE',
+    industriesEyebrow: 'NON-HAZARDOUS BULK LIQUID PORTFOLIO',
+    industriesBarTitle: 'Commodities & Liquids Expertise',
+    industriesSubtext: 'Each cargo requires evaluating chemical compatibility, density, temperature, and protective barriers before shipment. Click any commodity to pre-fill an RFQ enquiry.',
+    indFilterAll: 'All Cargoes (11)',
+    indFilterInd: 'Industrial & Chemical',
+    indFilterFood: 'Food & Beverage',
+    indFilterEnergy: 'Energy & Agri',
     indCrop1: 'Base Oils & Lubes',
+    indDesc1: 'Refined base oils, hydraulic fluids & non-hazardous lubricants.',
     indCrop2: 'Edible & Palm Oils',
+    indDesc2: 'Palm oil, soy, corn, sunflower & refined vegetable oils.',
     indCrop3: 'Liquid Chemicals',
+    indDesc3: 'Non-hazardous process fluids, plasticizers & industrial chemicals.',
     indCrop4: 'Wine & Beverages',
+    indDesc4: 'Bulk wine, juices & beverages with EVOH oxygen barrier.',
     indCrop5: 'Liquid Bitumen',
+    indDesc5: 'Dark viscous penetration bitumen & asphalt rated up to 130°C.',
     indCrop6: 'Biodiesel & Feedstock',
+    indDesc6: 'Biodiesel, FAME, fatty acids & renewable oilseed feedstocks.',
     indCrop7: 'Glycerin & Glycol',
+    indDesc7: 'Food & industrial-grade glycerin, glycols & clear polyols.',
     indCrop8: 'Liquid Fertilizers',
+    indDesc8: 'Non-hazardous liquid fertilizers & agricultural nutrients.',
     indCrop9: 'Wax & Paraffins',
+    indDesc9: 'Molten paraffin & slack wax shipped with steam heater pads.',
     indCrop10: 'Food Concentrates',
+    indDesc10: 'Fruit juice concentrates, syrups & consumable food liquids.',
     indCrop11: 'Detergents & Surfactants',
+    indDesc11: 'Liquid detergents, surfactants & specialty cleaning blends.',
+    indCtaKicker: 'ENGINEERING ADVISORY',
+    indCtaTitle: 'Shipping Another Liquid Cargo?',
+    indCtaDesc: 'Our Dubai desk verifies chemical compatibility, specific gravity, loading temperature & EVOH barrier specs before shipment.',
+    indCtaBtn: 'Consult Engineering Desk →',
 
     // Certifications & Sustainability
     certsHeading: 'International Standards & Quality Assurances',
@@ -1976,7 +1985,7 @@ const BPS_I18N = {
 
     faqCat2: 'VALVE ENGINEERING',
     faqQ2: 'What valve sizes and discharge mechanisms are offered?',
-    faqA2: 'We supply 2-inch and 3-inch high-flow integrated ball and butterfly valves fitted with quick-connect male Camlock adapters (MIL-C-27487 / A-A-59326 standard) and secure secondary safety locking pins. Valve bodies are molded from food-grade glass-filled polypropylene or chemical-resistant fluoropolymer resins with Teflon (PTFE) or Viton sealing gaskets to ensure zero dripping, zero vacuum cavitation, and seamless connection to commercial centrifugal or positive displacement cargo pumps.',
+    faqA2: 'We supply 2-inch and 3-inch high-flow integrated ball and butterfly valves fitted with quick-connect male Camlock adapters (MIL-C-27487 / A-A-59326 standard) and secure secondary safety locking pins. Valve bodies are molded from food-grade glass-filled polypropylene or chemical-resistant fluoropolymer resins with Teflon (PTFE) or Viton sealing gaskets for reliable sealing and seamless connection to commercial centrifugal or positive displacement cargo pumps.',
 
     faqCat3: 'QUALITY & COA',
     faqQ3: 'What certifications and impact tests back your flexitanks?',
@@ -2014,7 +2023,7 @@ const BPS_I18N = {
     footerEyebrow: 'PARTNER WITH BPS GLOBAL',
     footerCtaHeadline: 'Your Trusted Partner in<br><span class="footer-headline-gradient" id="footerCtaHeadlineGrad">Bulk Liquid Transport.</span>',
     footerCtaHeadlineGrad: 'Bulk Liquid Transport.',
-    footerCtaDesc: 'Whether you’re shipping industrial base oils, specialty chemicals, certified food-grade edible oils, high-temp bitumen, or bulk wine, BPS delivers precision-engineered flexitanks, on-site technical fitting, and guaranteed manufacturer warranty.',
+    footerCtaDesc: 'Whether you’re shipping industrial base oils, specialty chemicals, certified food-grade edible oils, high-temp bitumen, or bulk wine, BPS delivers precision-engineered flexitanks, on-site technical fitting, and manufacturer-backed quality.',
     footerBtnQuote: 'GET A QUOTE',
     footerBtnCallText: 'Call Desk',
     footerBtnContact: 'CONTACT BPS',
@@ -2063,10 +2072,15 @@ const BPS_I18N = {
     heroDesc: 'نقوم بتصنيع أكياس الفليكسي تانك وجميع الملحقات، مع تقديم خدمات تركيب وتجهيز الحاويات في الموقع بموثوقية تامة عبر أكثر من 60 دولة.',
     btnHeroRfq: 'طلب عرض أسعار وتركيب',
     btnHeroExplore: 'استكشف منتجاتنا المصنعة',
-    heroBtnBrochureText: 'تحميل الكتيّب التعريفي',
+    heroBtnBrochureText: 'تحميل الكتيّب التعريفي (PDF · 3 صفحات)',
+    heroBtnPreviewText: 'معاينة الكتيّب ↗',
     prodBtnBrochureText: 'تحميل الكتيّب التعريفي (PDF)',
     aboutBtnBrochureText: 'تحميل الكتيّب التعريفي (PDF)',
-    footerBtnBrochureText: 'تحميل الكتيّب (PDF)',
+    aboutBtnPreviewText: 'معاينة الكتيّب ↗',
+    brochureKicker: 'المورد الرسمي للشركة • تحميل PDF',
+    brochureTitle: 'BPS Global Trading LLC — كتيّب الشركة والمنتجات',
+    brochureDesc: 'دليل شامل لقدرات التصنيع في كيرالا، و7 أنظمة فليكسي تانك وملحقات، و11 فئة سوائل، والشهادات الدولية، ومكتب عمليات دبي.',
+    footerBtnBrochureText: 'تحميل الكتيّب التعريفي (PDF · 3 صفحات)',
     mobileBrochureText: 'تحميل الكتيّب التعريفي للشركة (PDF)',
     btnHeroWa: 'مكتب واتساب',
     widgetEyebrow: 'شبكة لوجستية عالمية',
@@ -2164,12 +2178,18 @@ const BPS_I18N = {
     aboutBody1: 'توفر <strong>بي بي إس جلوبال تريدينج</strong> أكياس فليكسي تانك عالية الأداء وحواجز فولاذية هيكلية وملحقات متخصصة، مدعومة بخدمات فحص وتركيب الحاويات المعتمدة.',
     aboutBody2: 'مدعومةً بالقدرات التصنيعية لشركة <strong>BPS Flexitank Private Limited</strong> في الهند، تقدم <strong>BPS Global Trading LLC</strong> الخدمات الدولية والتوزيع الإقليمي والدعم الفني للتركيب انطلاقاً من دبي.',
     aboutBody3: 'يتم تصنيع كل كيس وملحق في كوتشين بولاية كيرالا في الهند وفق معايير ISO 9001 وISO 14001 وISO 22000 المعتمدة، بخبرة تمتد لأكثر من 25 عاماً. وتقدم فرقنا الفنية فحص الحاويات عبر 9 نقاط وتثبيت الحواجز والإشراف على التحميل في الموانئ والمحطات الرئيسية.',
-    aboutPhotoBadge: 'كوتشين، كيرالا، الهند • مصنع الإنتاج',
+    dualHubTag1: 'التصنيع في الهند',
+    dualHubLoc1: 'كوتشين، كيرالا، الهند • خبرة +25 عاماً',
+    dualHubTag2: 'المركز الإقليمي بالإمارات',
+    dualHubLoc2: 'القوز، دبي، الإمارات • شحن عالمي',
+    aboutPhotoBadge: 'كوتشين، كيرالا، الهند',
+    aboutPhotoKicker: 'مصنع الإنتاج',
     aboutPhotoTitle: 'BPS Flexitank Private Limited — إنتاج الأكياس والملحقات',
+    aboutPhotoSub: 'خطوط بثق البوليمر متعدد الطبقات واللحام الحراري وتجميع الصمامات والحواجز الفولاذية وفق معايير ISO.',
     aboutFeatTitle1: 'تصنيع داخلي للأكياس والملحقات',
     aboutFeatDesc1: 'إنتاج مباشر للفليكسي تانك متعدد الطبقات والحواجز الفولاذية ووسائد التسخين والبطانات.',
-    aboutFeatTitle2: 'خدمات تركيب وتجهيز متكاملة',
-    aboutFeatDesc2: 'فحص معتمد للحاويات وتثبيت الحواجز والتركيب الميداني في مستودعك.',
+    aboutFeatTitle2: 'الفحص والتركيب في الإمارات',
+    aboutFeatDesc2: 'فحص الحاويات عبر 9 نقاط وتثبيت الحواجز والتركيب الميداني داخل دولة الإمارات.',
     aboutFeatTitle3: 'مركز لوجستي إقليمي في دبي',
     aboutFeatDesc3: 'تنسيق استراتيجي للمستودعات في منطقة القوز بدبي لضمان سرعة التوريد.',
     aboutFeatTitle4: 'تغطية واتصال عالمي',
@@ -2178,7 +2198,7 @@ const BPS_I18N = {
     aboutDarkTitle1: 'مصنّع مباشر للأكياس والملحقات',
     aboutDarkDesc1: 'تصنيع متكامل للفليكسي تانك والحواجز الفولاذية ووسائد التسخين والبطانات',
     aboutDarkTitle2: 'خدمات تركيب ميدانية معتمدة',
-    aboutDarkDesc2: 'تجهيز الحاويات وفحص عبر 9 نقاط وإشراف فني متخصص',
+    aboutDarkDesc2: 'تجهيز معتمد للحاويات وفحص عبر 9 نقاط وإشراف فني داخل الإمارات',
     aboutDarkTitle3: 'لوجستيات وتوزيع إقليمي',
     aboutDarkDesc3: 'مبنى بن دسمال، القوز، دبي مع تنسيق الشحن عبر الخليج والموانئ العالمية',
     aboutDarkTitle4: 'موثوقية لدى الشاحنين عالمياً',
@@ -2196,18 +2216,39 @@ const BPS_I18N = {
     whyDesc4: 'يوفر موقعنا في دبي لشركائنا سرعة التوريد، واستقراراً تمويلياً، ومرونة فائقة عبر كافة الموانئ.',
 
     // Industries We Serve
+    industriesEyebrow: 'محفظة السوائل السائبة غير الخطرة',
     industriesBarTitle: 'خبراتنا في نقل السوائل والسلع',
+    industriesSubtext: 'تتطلب كل شحنة تقييم التوافق الكيميائي والكثافة ودرجة الحرارة والحواجز الواقية قبل الشحن. انقر على أي سلعة لتعبئة طلب التسعير مسبقاً.',
+    indFilterAll: 'جميع السلع (11)',
+    indFilterInd: 'صناعي وكيميائي',
+    indFilterFood: 'أغذية ومشروبات',
+    indFilterEnergy: 'طاقة وزراعة',
     indCrop1: 'الزيوت الأساسية وزيوت المحركات',
+    indDesc1: 'زيوت أساسية مكررة وسوائل هيدروليكية وزيوت تشحيم غير خطرة.',
     indCrop2: 'الزيوت النباتية وزيت النخيل',
+    indDesc2: 'زيت النخيل والصويا والذرة وعباد الشمس والزيوت النباتية المكررة.',
     indCrop3: 'الكيماويات الصناعية السائلة',
+    indDesc3: 'سوائل صناعية غير خطرة ومذيبات وكيماويات إنتاج.',
     indCrop4: 'العصائر والمشروبات السائبة',
+    indDesc4: 'مشروبات وعصائر سائبة محمية بغشاء عازل للأكسجين EVOH.',
     indCrop5: 'البيتومين والأسفلت السائل',
+    indDesc5: 'بيتومين أسود كثيف عالي اللزوجة وأسفلت ساخن حتى 130°C.',
     indCrop6: 'الوقود الحيوي والمواد الأولية',
+    indDesc6: 'وقود حيوي وأحماض دهنية ومواد أولية متجددة من البذور الزيتية.',
     indCrop7: 'الجلسرين والجلايكول',
+    indDesc7: 'جلسرين غذائي وصناعي وجلايكول وبوليولات شفافة.',
     indCrop8: 'الأسمدة الزراعية السائلة',
+    indDesc8: 'أسمدة سائلة ومغذيات زراعية غير خطرة.',
     indCrop9: 'الشمع وشمع البرافين',
+    indDesc9: 'شمع برافين منصهر يشحن مع وسائد تسخين بالبخار.',
     indCrop10: 'مركزات الفواكه والأغذية',
+    indDesc10: 'مركزات عصائر الفواكه والشرابات والمكونات الغذائية السائلة.',
     indCrop11: 'المنظفات والمواد الخافضة للتوتر',
+    indDesc11: 'منظفات سائلة ومواد خافضة للتوتر السطحي غير خطرة.',
+    indCtaKicker: 'استشارة هندسية',
+    indCtaTitle: 'هل تشحن نوعاً آخر من السوائل؟',
+    indCtaDesc: 'يتحقق فريق دبي من التوافق الكيميائي والكثافة ودرجة الحرارة وحواجز الحماية قبل الشحن.',
+    indCtaBtn: 'استشر الفريق الهندسي ←',
 
     // Certifications & Sustainability
     certsHeading: 'المعايير الدولية واعتمادات الجودة',
@@ -2326,7 +2367,7 @@ const BPS_I18N = {
 
     faqCat2: 'هندسة الصمامات',
     faqQ2: 'ما هي مقاسات الصمامات وآليات التفريغ المتوفرة؟',
-    faqA2: 'نوفر صمامات فراشة وكرات مدمجة عالية التدفق بمقاسات 2 بوصة و3 بوصة، مزودة بوصلات كاملوك سريعة الربط (وفقاً للمعيار العسكري MIL-C-27487) وقفل أمان ثانوي محكم. تصنع أجسام الصمامات من مادة البولي بروبيلين المقوى بالألياف الزجاجية أو البوليمرات الفلورية المقاومة للمواد الكيميائية مع حشيات إحكام من التفلون أو الفيتون لمنع التسرب والتجويف، مع اتصال سلس بمضخات التفريغ الصناعية.',
+    faqA2: 'نوفر صمامات فراشة وكرات مدمجة عالية التدفق بمقاسات 2 بوصة و3 بوصة، مزودة بوصلات كاملوك سريعة الربط (وفقاً للمعيار العسكري MIL-C-27487) وقفل أمان ثانوي محكم. تصنع أجسام الصمامات من مادة البولي بروبيلين المقوى بالألياف الزجاجية أو البوليمرات الفلورية المقاومة للمواد الكيميائية مع حشيات إحكام من التفلون أو الفيتون لضمان إحكام موثوق واتصال سلس بمضخات التفريغ الصناعية.',
 
     faqCat3: 'الجودة واختبارات COA',
     faqQ3: 'ما هي الشهادات واختبارات الصدمات المعتمدة لأنظمتكم؟',
@@ -2364,7 +2405,7 @@ const BPS_I18N = {
     footerEyebrow: 'شراكة متميزة مع BPS GLOBAL',
     footerCtaHeadline: 'شريكك الموثوق في<br><span class="footer-headline-gradient" id="footerCtaHeadlineGrad">نقل وتغليف السوائل السائبة.</span>',
     footerCtaHeadlineGrad: 'نقل وتغليف السوائل السائبة.',
-    footerCtaDesc: 'سواء كنت تشحن الزيوت الأساسية الصناعية، أو الكيماويات المتخصصة، أو الزيوت الغذائية المعتمدة، أو البيتومين عالي الحرارة، أو المشروبات السائبة، توفر BPS فليكسي تانك فائق الهندسة، وخدمات تركيب ميدانية، وضماناً مصنعياً معتمداً.',
+    footerCtaDesc: 'سواء كنت تشحن الزيوت الأساسية الصناعية، أو الكيماويات المتخصصة، أو الزيوت الغذائية المعتمدة، أو البيتومين عالي الحرارة، أو المشروبات السائبة، توفر BPS فليكسي تانك فائق الهندسة، وخدمات تركيب ميدانية، وجودة مدعومة من الشركة المصنعة.',
     footerBtnQuote: 'طلب عرض أسعار',
     footerBtnCallText: 'مكتب الاتصال',
     footerBtnContact: 'تواصل مع BPS',
@@ -2439,8 +2480,11 @@ function setLanguage(lang) {
     'reachBtnText', 'mapHudStatus', 'mapHudCount', 'mapStatusLabel',
     // About Us
     'aboutEyebrow', 'aboutHeadline', 'aboutBody1', 'aboutBody2', 'aboutBody3',
-    'aboutPhotoBadge', 'aboutPhotoTitle',
-    'heroBtnBrochureText', 'prodBtnBrochureText', 'aboutBtnBrochureText', 'footerBtnBrochureText', 'mobileBrochureText',
+    'dualHubTag1', 'dualHubLoc1', 'dualHubTag2', 'dualHubLoc2',
+    'aboutPhotoBadge', 'aboutPhotoKicker', 'aboutPhotoTitle', 'aboutPhotoSub',
+    'heroBtnBrochureText', 'heroBtnPreviewText', 'prodBtnBrochureText',
+    'brochureKicker', 'brochureTitle', 'brochureDesc',
+    'aboutBtnBrochureText', 'aboutBtnPreviewText', 'footerBtnBrochureText', 'mobileBrochureText',
     'aboutFeatTitle1', 'aboutFeatDesc1', 'aboutFeatTitle2', 'aboutFeatDesc2',
     'aboutFeatTitle3', 'aboutFeatDesc3', 'aboutFeatTitle4', 'aboutFeatDesc4',
     'aboutBtnQuote',
@@ -2451,9 +2495,13 @@ function setLanguage(lang) {
     'whyTitle1', 'whyDesc1', 'whyTitle2', 'whyDesc2',
     'whyTitle3', 'whyDesc3', 'whyTitle4', 'whyDesc4',
     // Industries We Serve
-    'industriesBarTitle',
-    'indCrop1', 'indCrop2', 'indCrop3', 'indCrop4', 'indCrop5', 'indCrop6',
-    'indCrop7', 'indCrop8', 'indCrop9', 'indCrop10', 'indCrop11',
+    'industriesEyebrow', 'industriesBarTitle', 'industriesSubtext',
+    'indFilterAll', 'indFilterInd', 'indFilterFood', 'indFilterEnergy',
+    'indCrop1', 'indDesc1', 'indCrop2', 'indDesc2', 'indCrop3', 'indDesc3',
+    'indCrop4', 'indDesc4', 'indCrop5', 'indDesc5', 'indCrop6', 'indDesc6',
+    'indCrop7', 'indDesc7', 'indCrop8', 'indDesc8', 'indCrop9', 'indDesc9',
+    'indCrop10', 'indDesc10', 'indCrop11', 'indDesc11',
+    'indCtaKicker', 'indCtaTitle', 'indCtaDesc', 'indCtaBtn',
     // Certifications & Sustainability
     'certsHeading', 'certsDesc', 'sustHeading', 'sustDesc',
     'sustPoint1', 'sustPoint2', 'sustPoint3', 'sustPoint4', 'sustLeafTagText',
