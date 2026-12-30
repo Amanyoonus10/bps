@@ -1938,18 +1938,18 @@ html[dir="rtl"] .photo-loc-pill {
 /* Brochure Resource Bar (Dubai Skyline Backdrop with High-Contrast Navy Scrim) */
 .brochure-resource-bar {
   margin-top: 56px;
-  padding: 32px 36px;
+  padding: 36px 40px;
   border-radius: var(--radius-lg);
   background-color: var(--navy);
   background-image:
-    linear-gradient(100deg, rgba(7, 27, 50, 0.94) 0%, rgba(18, 62, 103, 0.88) 100%),
+    linear-gradient(100deg, rgba(7, 27, 50, 0.92) 0%, rgba(7, 27, 50, 0.78) 52%, rgba(12, 37, 66, 0.54) 100%),
     url('../assets/img/dubai-skyline-full.jpg?v=3');
   background-size: cover;
-  background-position: center;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-position: center 42%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 28px;
+  gap: 30px;
   align-items: center;
   box-shadow: var(--shadow-md);
 }
@@ -1980,19 +1980,21 @@ html[dir="rtl"] .photo-loc-pill {
 
 .brochure-title {
   font-family: var(--font-heading);
-  font-size: 1.32rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--white);
   margin-bottom: 8px;
   letter-spacing: -0.015em;
+  text-shadow: 0 2px 12px rgba(4, 18, 36, 0.55);
 }
 
 .brochure-desc {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: #D9E8F6;
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: #EDF4FB;
   max-width: 680px;
   margin-bottom: 14px;
+  text-shadow: 0 1px 8px rgba(4, 18, 36, 0.5);
 }
 
 .brochure-chips {
@@ -2043,8 +2045,9 @@ html[dir="rtl"] .photo-loc-pill {
   align-items: center;
   justify-content: center;
   padding: 10px 20px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: rgba(7, 27, 50, 0.62);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.34);
   color: var(--white);
   border-radius: var(--radius-sm);
   font-size: 0.8rem;
